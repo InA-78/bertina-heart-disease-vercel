@@ -8,7 +8,6 @@ app = FastAPI(title="Heart Disease Prediction API")
 
 # Load the saved model
 model = model = joblib.load("heart_disease_model.joblib")
-model.load_model("heart_disease_model.cbm")
 
 
 class PatientData(BaseModel):
