@@ -1,13 +1,13 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
-from catboost import CatBoostClassifier
+import joblib
 import pandas as pd
 from fastapi.responses import FileResponse
 
 app = FastAPI(title="Heart Disease Prediction API")
 
 # Load the saved model
-model = CatBoostClassifier()
+model = model = joblib.load("heart_disease_model.joblib")
 model.load_model("heart_disease_model.cbm")
 
 

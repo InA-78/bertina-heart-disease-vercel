@@ -1,4 +1,5 @@
 import pandas as pd
+import joblib
 
 from sklearn.model_selection import train_test_split
 from sklearn.model_selection import StratifiedKFold, cross_validate
@@ -142,15 +143,13 @@ feature_results = feature_results.sort_values(
 print("\nFEATURE INFORMATION CHECK")
 print(feature_results.to_string(index=False))
 # Train and save the final model
-final_model = CatBoostClassifier(
-    iterations=200,
-    depth=5,
-    learning_rate=0.05,
-    verbose=False,
-    random_seed=42
-)
+# Train and save the final model
+final_model = Pipeline([
+    ("scaler", StandardScaler()),
+    ("model", LogisticRegression(max_iter=1000))
+])
 
 final_model.fit(X, y)
-final_model.save_model("heart_disease_model.cbm")
+joblib.dump(final_model, "heart_disease_model.joblib")
 
 print("\nModel saved successfully!")
