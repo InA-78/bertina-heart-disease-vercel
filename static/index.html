@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Risk Prediction</title>
+    <style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f1f5f9;
+        color: #263445;
+    }
+
+    header {
+        background: #12345a;
+        color: white;
+        padding: 25px 15px;
+        text-align: center;
+    }
+
+    header h1 {
+        margin: 0 0 10px;
+        font-size: 27px;
+    }
+
+    header p {
+        margin: 0;
+        color: #d8e5f3;
+    }
+
+    .container {
+        max-width: 760px;
+        margin: 35px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    h2 {
+        color: #12345a;
+        margin-top: 0;
+    }
+
+    .description {
+        color: #64748b;
+        line-height: 1.6;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        margin-top: 25px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        font-size: 14px;
+        background: white;
+    }
+
+    input:focus, select:focus {
+        outline: none;
+        border-color: #2874b8;
+        box-shadow: 0 0 0 2px #dbeafe;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 28px;
+        padding: 15px;
+        background: #1764a0;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #104b7b;
+    }
+
+    #result {
+        display: none;
+        margin-top: 25px;
+        padding: 18px;
+        border-radius: 8px;
+        text-align: center;
+        line-height: 1.5;
+    }
+
+    .notice {
+        background: #fff7e6;
+        color: #795518;
+        padding: 15px;
+        border-radius: 7px;
+        margin-top: 25px;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .container {
+            margin: 20px 12px;
+            padding: 22px;
+        }
+    }
+</style>
+</head>
+<body>
+<header>
+    <h1>Heart Disease Risk Prediction</h1>
+    <p>Machine Learning-Based Prediction System</p>
+</header>
+<div class="container">
+    <h2>Patient Information</h2>
+
+<p class="description">
+    Enter the required patient information below.
+    The machine learning model will analyse the details
+    and generate a prediction.
+</p>
+
+<form id="predictionForm">
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label>Age</label>
+            <input type="number" name="age" min="1" required>
+        </div>
+
+        <div class="form-group">
+            <label>Sex</label>
+            <select name="sex" required>
+                <option value="">Select sex</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Blood Pressure</label>
+            <input type="number" name="blood_pressure" min="0" step="any" required>
+        </div>
+
+        <div class="form-group">
+            <label>Cholesterol</label>
+            <input type="number" name="cholesterol" min="0" step="any" required>
+        </div>
+
+        <div class="form-group">
+            <label>Body Mass Index (BMI)</label>
+            <input type="number" name="bmi" min="0" step="any" required>
+        </div>
+
+        <div class="form-group">
+            <label>Smoker</label>
+            <select name="smoker" required>
+                <option value="">Select an option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Diabetes</label>
+            <select name="diabetes" required>
+                <option value="">Select an option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Physical Activity</label>
+            <input type="number" name="physical_activity" min="0" required>
+        </div>
+
+        <div class="form-group">
+            <label>Family History</label>
+            <select name="family_history" required>
+                <option value="">Select an option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Stress Level</label>
+            <input type="number" name="stress_level" min="0" required>
+        </div>
+
+    </div>
+
+    <button type="submit">Generate Prediction</button>
+    <button type="reset" id="clearButton" style="background: #64748b;">
+    Clear Form
+</button>
+
+</form>
+
+<<div id="result" aria-live="polite"></div>
+
+<h2>Prediction History</h2>
+
+<button type="button" id="clearHistory"
+style="background: #64748b; margin-bottom: 15px;">
+    Clear History
+</button>
+
+<div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+        <thead>
+            <tr style="background: #12345a; color: white;">
+                <th style="padding: 10px;">Age</th>
+                <th style="padding: 10px;">Sex</th>
+                <th style="padding: 10px;">Prediction</th>
+            </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+    </table>
+</div>
+<div class="notice">
+    <strong>Important Notice:</strong>
+    This application is an educational demonstration
+    developed using a synthetic dataset. It is not a
+    medically validated diagnostic tool and should not
+    be used to make healthcare decisions.
+</div>
+<footer>
+    Heart Disease Risk Prediction System | Machine Learning Project
+</footer>
+<script>
+const form = document.getElementById("predictionForm");
+const resultBox = document.getElementById("result");
+const clearButton = document.getElementById("clearButton");
+const clearHistoryButton = document.getElementById("clearHistory");
+const historyBody = document.getElementById("historyBody");
+
+// Generate Prediction
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    data.age = Number(data.age);
+    data.blood_pressure = Number(data.blood_pressure);
+    data.cholesterol = Number(data.cholesterol);
+    data.bmi = Number(data.bmi);
+    data.physical_activity = Number(data.physical_activity);
+    data.stress_level = Number(data.stress_level);
+
+    resultBox.style.display = "block";
+    resultBox.style.background = "#eaf2f8";
+    resultBox.style.color = "#12345a";
+    resultBox.textContent = "Processing prediction...";
+
+    try {
+        const response = await fetch("/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.detail || "Prediction failed.");
+        }
+
+        resultBox.textContent = result.result;
+
+        resultBox.style.background =
+            result.prediction === 1 ? "#fff0ed" : "#e8f7ed";
+
+        resultBox.style.color =
+            result.prediction === 1 ? "#a83220" : "#216b3b";
+
+        // Add prediction to history
+        const row = historyBody.insertRow();
+
+        row.insertCell(0).textContent = data.age;
+        row.insertCell(1).textContent = data.sex;
+        row.insertCell(2).textContent = result.result;
+
+    } catch (error) {
+        resultBox.style.background = "#fff0ed";
+        resultBox.style.color = "#a83220";
+        resultBox.textContent = "Error: " + error.message;
+    }
+});
+
+// Clear Form
+clearButton.addEventListener("click", function() {
+    resultBox.style.display = "none";
+    resultBox.textContent = "";
+});
+
+// Clear Prediction History
+clearHistoryButton.addEventListener("click", function() {
+    historyBody.innerHTML = "";
+});
+</script></body>
+</html>
